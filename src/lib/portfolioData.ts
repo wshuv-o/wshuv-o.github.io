@@ -483,7 +483,7 @@ skills: [
       group: "Products at work",
       title: "Financial Asset Suite",
       period: "Feb 2025 - Running",
-      description: "is a suite of micro-services for financial reporting at Odin, working directly in Excel workbooks on client infrastructure: Cashflow AI (cashflow models), Rent Roll Analyst (rent roll standardization), BossPDF (document workflows), [Pexl](https://github.com/wshuv-o/pexl) (table and field extraction from appraisals, bank statements, and utility bills with pdfplumber, Camelot, and Tesseract), a vision model for QC, and Market and Submarket analysis.",
+      description: "is a suite of micro-services for financial reporting at Odin, working directly in Excel workbooks on client infrastructure: Cashflow AI (cashflow models), Rent Roll Analyst (rent roll standardization), BossPDF (document workflows), [Pexl](https://utility-bill-scraper.vercel.app) (table and field extraction from appraisals, bank statements, and utility bills with pdfplumber, Camelot, and Tesseract), a vision model for QC, and Market and Submarket analysis.",
       technologies: ["Python", "FastAPI", "LangChain", "pandas", "SQLAlchemy", "PowerShell COM", "Tesseract OCR"],
       image: "/images/financial-asset-suite.jpg",
       imageAlt: "Logos of the Financial Asset Suite micro-services Wahiduzzaman Suva builds at Odin: Cashflow AI, Rent Roll Analyst, BossPDF, Pexl, vision QC, and market analysis"
@@ -506,7 +506,7 @@ skills: [
       title: "CB-SAFE: Post-Quantum Secure Aggregation for Federated Learning",
       description: "Code-based (HQC) post-quantum secure-aggregation framework for federated learning",
       category: "Quantum & Security",
-      link: "https://github.com/wshuv-o/ISM_Quantum",
+      link: "https://github.com/wshuv-o/cb-safe",
       technologies: ["Python", "PyTorch", "HQC / ML-KEM", "Federated Learning"],
       details: "KEM-agnostic cluster-based secure aggregation with Bonawitz-style double masking, Shamir dropout recovery, and robust aggregation rules (trimmed mean, median, Multi-Krum) against poisoning attacks, evaluated on non-IID CIFAR-10 with 30 clients."
     },
