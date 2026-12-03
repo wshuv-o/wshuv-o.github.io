@@ -340,6 +340,7 @@ skills: [
       title: "mcpfuzz",
       period: "2026",
       description: "is a security scanner for MCP servers: 18 checks for tool poisoning, prompt injection, secret leaks, path traversal, SSRF, command injection and crashes, run before you install a server in Claude Code, Cursor or Codex. Ships SARIF output, a GitHub Action and a Claude Code plugin.",
+      link: "https://mcpfuzz.vercel.app",
       github: "https://github.com/wshuv-o/mcpfuzz",
       technologies: ["TypeScript", "MCP", "SARIF", "GitHub Actions"]
     },
@@ -349,6 +350,7 @@ skills: [
       title: "leakproof",
       period: "2026",
       description: "checks whether an ML result is real: it detects evaluation leakage (subject/session overlap, overlapping windows, preprocessing before the split, duplicates) and measures how much it inflated the score. On real EEG, random K-fold inflated accuracy by 34.6 points (62.9% vs 28.4%).",
+      link: "https://leakproof-eval.vercel.app",
       github: "https://github.com/wshuv-o/leakproof",
       technologies: ["Python", "scikit-learn", "EEG"]
     },
