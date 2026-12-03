@@ -3,6 +3,9 @@ export interface PersonalInfo {
   email: string;
   github: string;
   linkedin: string;
+  // Hero tagline and intro paragraph on the home page; [text](url) links allowed.
+  headline?: string;
+  summary?: string;
 }
 
 export interface Skill {
@@ -34,6 +37,8 @@ export interface Project {
   details?: string;
   github?: string;
   linkedinEmbed?: string;
+  // Sub-heading the home page groups projects under, in first-seen order.
+  group?: string;
 }
 
 export interface AcademicProject {
@@ -148,7 +153,9 @@ const DEFAULT_DATA = {
     name: "Wahiduzzaman Suva",
     email: "wahedshuvo36@gmail.com",
     github: "/wshuv-o",
-    linkedin: "/wahid-shuvo"
+    linkedin: "/wahid-shuvo",
+    headline: "AI Engineer & EEG/BCI Researcher",
+    summary: "Lead AI Engineer at [Odin, Townhouse Partners](https://odinbd.com) (US clients), where I build LLM systems people rely on: document extraction that writes into live Excel models, tool-calling agents, and hybrid retrieval. MSc student in Computer Science (Intelligent Systems) at [AIUB](https://www.aiub.edu), researching EEG decoding and evaluation that holds up across sessions and subjects. Open to remote AI / infrastructure roles and PhD positions."
   },
 skills: [
   {
@@ -213,6 +220,14 @@ skills: [
         name: "TypeScript",
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg'
       },
+      {
+        name: "Go",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg'
+      },
+      {
+        name: "Rust",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg'
+      },
     ]
   },
   {
@@ -244,6 +259,26 @@ skills: [
       {
         name: "GitHub Actions",
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg'
+      },
+      {
+        name: "Kafka",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg'
+      },
+      {
+        name: "Kubernetes",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-original.svg'
+      },
+      {
+        name: "Terraform",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg'
+      },
+      {
+        name: "Prometheus",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg'
+      },
+      {
+        name: "OpenTelemetry",
+        icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opentelemetry/opentelemetry-original.svg'
       }
     ]
   },
@@ -300,7 +335,98 @@ skills: [
   ],
   projects: [
     {
+      id: "7",
+      group: "Open-source engineering (2026)",
+      title: "mcpfuzz",
+      period: "2026",
+      description: "is a security scanner for MCP servers: 18 checks for tool poisoning, prompt injection, secret leaks, path traversal, SSRF, command injection and crashes, run before you install a server in Claude Code, Cursor or Codex. Ships SARIF output, a GitHub Action and a Claude Code plugin.",
+      github: "https://github.com/wshuv-o/mcpfuzz",
+      technologies: ["TypeScript", "MCP", "SARIF", "GitHub Actions"]
+    },
+    {
+      id: "8",
+      group: "Open-source engineering (2026)",
+      title: "leakproof",
+      period: "2026",
+      description: "checks whether an ML result is real: it detects evaluation leakage (subject/session overlap, overlapping windows, preprocessing before the split, duplicates) and measures how much it inflated the score. On real EEG, random K-fold inflated accuracy by 34.6 points (62.9% vs 28.4%).",
+      github: "https://github.com/wshuv-o/leakproof",
+      technologies: ["Python", "scikit-learn", "EEG"]
+    },
+    {
+      id: "9",
+      group: "Open-source engineering (2026)",
+      title: "governed-agents",
+      period: "2026",
+      description: "is a platform for internal AI agents: a durable Postgres run queue, tool grants by risk tier enforced in code, human approval with all-or-nothing rollback, a React Native approvals app with biometric, action-bound sign-off, an audit log, and a golden eval suite (prompt injection, invented progress, data leaks) that gates CI. Terraform for Google Cloud.",
+      github: "https://github.com/wshuv-o/governed-agents",
+      technologies: ["Python", "PostgreSQL", "React Native", "Terraform", "Google Cloud"]
+    },
+    {
+      id: "10",
+      group: "Open-source engineering (2026)",
+      title: "raft-replicated-job-queue",
+      period: "2026",
+      description: "is Raft written from scratch in Go behind a replicated job queue for agent runs. A deterministic simulator kills, partitions and duplicates messages across thousands of seeds and catches each of 8 injected bugs.",
+      github: "https://github.com/wshuv-o/raft-replicated-job-queue",
+      technologies: ["Go", "Raft", "Deterministic simulation"]
+    },
+    {
+      id: "11",
+      group: "Open-source engineering (2026)",
+      title: "go-load-balancer-oncall",
+      period: "2026",
+      description: "is an L4/L7 load balancer in Go with the on-call setup around it: Prometheus and Alertmanager burn-rate alerts tested with promtool, runbooks, postmortems, and scripted game days that measure time-to-page and time-to-fix.",
+      github: "https://github.com/wshuv-o/go-load-balancer-oncall",
+      technologies: ["Go", "Prometheus", "Alertmanager"]
+    },
+    {
+      id: "12",
+      group: "Open-source engineering (2026)",
+      title: "llm-gateway",
+      period: "2026",
+      description: "is an OpenAI-compatible gateway in Go (standard library only): failover across OpenAI, Anthropic, AWS Bedrock and Azure OpenAI (SigV4 written from scratch and checked against AWS test vectors), circuit breakers, rate limits, token budgets and a request-collapsing cache.",
+      github: "https://github.com/wshuv-o/llm-gateway",
+      technologies: ["Go", "AWS Bedrock", "Azure OpenAI"]
+    },
+    {
+      id: "13",
+      group: "Open-source engineering (2026)",
+      title: "secure-mcp-server-rust",
+      period: "2026",
+      description: "is an MCP server safe to put on a network: OAuth 2.1, per-tool scopes and argument limits, secret and PII redaction and an audit log, all checked by a Rust core (PyO3). A 37-case attack suite gates CI.",
+      github: "https://github.com/wshuv-o/secure-mcp-server-rust",
+      technologies: ["Rust", "Python", "PyO3", "OAuth 2.1", "MCP"]
+    },
+    {
+      id: "14",
+      group: "Open-source engineering (2026)",
+      title: "kafka-realtime-moderation",
+      period: "2026",
+      description: "does real-time content moderation on Kafka in Go: an allow/flag/block verdict for every message, no lost verdicts across crashes and rebalances, an exactly-once mode, a dead-letter queue, and model timeouts that degrade to rules instead of dropping messages. p99 under 250 ms.",
+      github: "https://github.com/wshuv-o/kafka-realtime-moderation",
+      technologies: ["Go", "Kafka"]
+    },
+    {
+      id: "15",
+      group: "Open-source engineering (2026)",
+      title: "code-search",
+      period: "2026",
+      description: "is code retrieval with a labelled eval that decides what ships: AST chunking, BM25, local embeddings and context packing.",
+      github: "https://github.com/wshuv-o/code-search",
+      technologies: ["Python", "BM25", "Embeddings"]
+    },
+    {
+      id: "16",
+      group: "Open-source engineering (2026)",
+      title: "doc-extraction-evals",
+      period: "2026",
+      description: "is structured document extraction with an eval harness that decides what ships.",
+      github: "https://github.com/wshuv-o/doc-extraction-evals",
+      technologies: ["Python"]
+    },
+    {
       id: "1",
+      group: "Products at work",
       title: "Chatsby",
       period: "Apr 2025 - Running",
       description: "is Byteverse's customer-support AI platform. I work on the agent layer, retrieval over Qdrant, and the realtime and deployment stack (FastAPI, Redis, Nginx). See the [launch post](https://www.linkedin.com/feed/update/urn:li:share:7369019422184726548/).",
@@ -310,6 +436,7 @@ skills: [
     },
     {
       id: "2",
+      group: "Products at work",
       title: "Outbound Calling Assistant",
       period: "2024 - 2025",
       description: "is a calling pipeline with lead scoring, live transfer to a human, voicemail detection with retry, and CRM writeback, built on the agent backend of a WhatsApp marketing product.",
@@ -320,6 +447,7 @@ skills: [
     },
     {
       id: "3",
+      group: "Products at work",
       title: "CEO Society",
       period: "Oct 2024 - May 2025",
       description: "is a course platform whose backend I built: courses, cohorts, roles, and an in-product assistant that answers from course material.",
@@ -330,6 +458,7 @@ skills: [
     },
     {
       id: "5",
+      group: "Products at work",
       title: "CommentZap",
       period: "Sept 2024 - Mar 2025",
       description: "automates comments and DMs on the Meta Graph and Messenger APIs: webhooks, rule-driven responses, token handling, rate-limit backoff.",
@@ -339,6 +468,7 @@ skills: [
     },
     {
       id: "4",
+      group: "Products at work",
       title: "Acquisition Engine",
       period: "Nov 2025 - Running",
       description: "is Byteverse's lead acquisition engine: scraping with validation, running on Docker and Redis.",
@@ -348,6 +478,7 @@ skills: [
     },
     {
       id: "6",
+      group: "Products at work",
       title: "Financial Asset Suite",
       period: "Feb 2025 - Running",
       description: "is a suite of micro-services for financial reporting at Odin, working directly in Excel workbooks on client infrastructure: Cashflow AI (cashflow models), Rent Roll Analyst (rent roll standardization), BossPDF (document workflows), [Pexl](https://github.com/wshuv-o/pexl) (table and field extraction from appraisals, bank statements, and utility bills with pdfplumber, Camelot, and Tesseract), a vision model for QC, and Market and Submarket analysis.",
@@ -467,7 +598,7 @@ skills: [
         "Correlation heatmap of HCV blood markers",
         "Alluvial plot linking sex and diagnosis category in the HCV dataset"
       ],
-      details: "Demonstrates the paper's methods on the UCI HCV dataset (Metaversalize 1(4), pp 225-239, 2024, DOI 10.22105/metaverse.v1i1.36)."
+      details: "Demonstrates the paper's methods on the UCI HCV dataset (Metaversalize 1(1), pp. 55–69, 2024, DOI 10.22105/metaverse.v1i1.36)."
     },
     {
       id: "22",
@@ -580,7 +711,7 @@ skills: [
       id: "5",
       title: "Advanced Visualization Approaches for Statistical Data Analysis",
       authors: "Md Wahiduzzaman Suva, Md. Imtiaj Alam Sajin, Esm E Moula Chowdhury Abha, Mushfiqur Rahman Abir, Asif Zaman",
-      venue: "Metaversalize, vol. 1, no. 4, pp. 225-239",
+      venue: "Metaversalize, vol. 1, no. 1, pp. 55–69",
       venueShort: "Metaversalize",
       year: "2024",
       link: "https://doi.org/10.22105/metaverse.v1i1.36",
@@ -590,6 +721,47 @@ skills: [
       ],
       abstract: "Surveys advanced visualization methods for complex, high-dimensional statistical data in the big-data era, demonstrating R-based workflows on the UCI HCV dataset. Covers gaps in categorical data visualization (rmb and CPCP plots) and argues R/ggplot2 lowers the barrier for researchers wary of coding.",
       keywords: ["Data Visualization", "R", "ggplot2", "Statistical Analysis"]
+    },
+    {
+      id: "9",
+      title: "Adaptive Tangent-Space Features for Cross-Session EEG Movement-Intent Decoding Under Temporally Structured Test Streams",
+      authors: "E. M. C. Abha, M. W. Suva, M. H. R. Chayon",
+      venue: "Journal of Neural Engineering (provisionally accepted)",
+      venueShort: "JNE (provisionally accepted)",
+      year: "2026",
+      links: [
+        { label: "Code (calmnet)", url: "https://github.com/wshuv-o/calmnet" }
+      ],
+      keywords: ["EEG", "Brain-Computer Interface", "Cross-Session Decoding", "Tangent Space"]
+    },
+    {
+      id: "10",
+      title: "Inner-Speech Decoding from EEG Across Three Corpora Under a Fixed Architecture and Protocol",
+      authors: "M. W. Suva, M. I. A. Sajin, E. M. C. Abha, S. M. C. Akash, M. T. Islam, A. Bhowmik, M. M. Islam, D. Karmaker",
+      venue: "arXiv:2611.02180 (under review)",
+      venueShort: "arXiv (under review)",
+      year: "2026",
+      link: "https://arxiv.org/abs/2611.02180",
+      links: [
+        { label: "arXiv", url: "https://arxiv.org/abs/2611.02180" }
+      ],
+      abstract: "BSc thesis work at AIUB, supervised by Debajyoti Karmaker: inner-speech decoding from EEG evaluated across three corpora under a single fixed architecture and protocol.",
+      keywords: ["Inner Speech", "Brain-Computer Interface", "EEG"]
+    },
+    {
+      id: "11",
+      title: "MM-Net: A Multimodal Multi-Task Network for Sleep Staging and Sleep Apnea Assessment After Ischemic Stroke",
+      authors: "M. W. Suva, E. M. C. Abha, M. I. A. Sajin, M. I. Mobin, J. Uddin",
+      venue: "arXiv:2610.36583 (under review)",
+      venueShort: "arXiv (under review)",
+      year: "2026",
+      link: "https://arxiv.org/abs/2610.36583",
+      links: [
+        { label: "arXiv", url: "https://arxiv.org/abs/2610.36583" },
+        { label: "Code (MM-Net)", url: "https://github.com/wshuv-o/MM-Net" }
+      ],
+      abstract: "Joint sleep staging and respiratory-event detection from multimodal polysomnography in subacute ischemic stroke.",
+      keywords: ["Sleep Staging", "Sleep Apnea", "Polysomnography", "Multi-Task Learning"]
     },
     {
       id: "3",
@@ -673,6 +845,12 @@ skills: [
     },
   ],
   news: [
+    {
+      id: "15",
+      date: "Dec 2026",
+      text: "Paper on adaptive tangent-space features for cross-session EEG movement-intent decoding provisionally accepted in the Journal of Neural Engineering.",
+      link: "https://github.com/wshuv-o/calmnet"
+    },
     {
       id: "1",
       date: "Jan 2026",
@@ -914,7 +1092,7 @@ skills: [
   education: [
     {
       id: "1",
-      degree: "Master of Science in Computer Science",
+      degree: "Master of Science in Computer Science (Intelligent Systems)",
       institution: "American International University Bangladesh",
       period: "2025 - Present",
       details: "Dhaka, Bangladesh"
@@ -947,7 +1125,7 @@ export const setPortfolioData = (data: any) => {
 
 // Bump whenever DEFAULT_DATA changes so returning visitors get the new content
 // instead of the stale copy cached in their localStorage.
-const DATA_VERSION = "2026-08-05.1";
+const DATA_VERSION = "2026-12-03.1";
 
 export const initializeData = () => {
   if (localStorage.getItem('portfolioDataVersion') !== DATA_VERSION) {

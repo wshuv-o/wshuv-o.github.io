@@ -29,8 +29,8 @@ const ResearchPage = () => {
                   Research Publications
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                  Academic research contributions spanning quantum computing, federated learning, 
-                  and AI applications in healthcare published in prestigious conferences and journals.
+                  Research on EEG and brain-computer interface decoding, quantum machine learning,
+                  federated learning, and AI in healthcare: published, accepted, and under-review work.
                 </p>
               </div>
 
@@ -66,7 +66,7 @@ const ResearchPage = () => {
 
                     <CardContent className="space-y-4">
                       <div>
-                        <h4 className="text-sm font-semibold text-primary mb-2">Published in:</h4>
+                        <h4 className="text-sm font-semibold text-primary mb-2">Venue:</h4>
                         <p className="text-foreground font-medium text-lg">{paper.venue}</p>
                       </div>
 

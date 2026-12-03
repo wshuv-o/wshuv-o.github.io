@@ -17,14 +17,15 @@ import {
   WritingItem,
 } from "@/lib/portfolioData";
 
-const SELF_NAME = "Md Wahiduzzaman Suva";
+// Full-name and initials forms of the site owner's name in author lists.
+const SELF_NAME = /Md Wahiduzzaman Suva|M\. W\. Suva/;
 
 // Co-authors with personal pages; patterns cover the spelling variants
 // used across different papers.
 const AUTHOR_LINKS: { pattern: RegExp; url: string }[] = [
-  { pattern: /Md\.? Imtiaj Alam Sajin/, url: "https://imtiaj-sajin.github.io/" },
-  { pattern: /Esm[- ]E\.? Moula Chowdhury Abha/, url: "https://esme.framer.ai" },
-  { pattern: /Md Tauhidul Islam/, url: "https://github.com/IamTauhid" },
+  { pattern: /Md\.? Imtiaj Alam Sajin|M\. I\. A\. Sajin/, url: "https://imtiaj-sajin.github.io/" },
+  { pattern: /Esm[- ]E\.? Moula Chowdhury Abha|E\. M\. C\. Abha/, url: "https://esme.framer.ai" },
+  { pattern: /Md Tauhidul Islam|M\. T\. Islam/, url: "https://github.com/IamTauhid" },
 ];
 
 // Bold the site owner's name and hyperlink known co-authors inside an
@@ -35,11 +36,11 @@ const renderAuthors = (authors: string) => {
   let key = 0;
   while (rest.length > 0) {
     let best: { index: number; length: number; render: (t: string) => ReactNode } | null = null;
-    const selfIdx = rest.indexOf(SELF_NAME);
-    if (selfIdx !== -1) {
+    const self = rest.match(SELF_NAME);
+    if (self && self.index !== undefined) {
       best = {
-        index: selfIdx,
-        length: SELF_NAME.length,
+        index: self.index,
+        length: self[0].length,
         render: (t) => <span className="font-semibold text-foreground">{t}</span>,
       };
     }
@@ -177,7 +178,7 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row gap-8 items-start">
               <img
                 src="/100506316.jpg"
-                alt={`${personalInfo.name}, applied AI engineer in Dhaka, Bangladesh`}
+                alt={`${personalInfo.name}, AI engineer and EEG/BCI researcher in Dhaka, Bangladesh`}
                 className="w-36 h-36 rounded-2xl object-cover border border-border shadow-lg shrink-0"
               />
               <div className="space-y-3 min-w-0">
@@ -185,12 +186,12 @@ const Home = () => {
                   {personalInfo.name}
                 </h1>
                 <p className="text-lg text-muted-foreground font-medium">
-                  Applied AI Engineer
+                  {personalInfo.headline ?? "Applied AI Engineer"}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  I build production AI systems such as agent runtimes, document intelligence
-                  pipelines, and retrieval infrastructure. Alongside engineering, I conduct
-                  research in brain-computer interfaces and quantum machine learning.
+                  {personalInfo.summary
+                    ? linkify(personalInfo.summary)
+                    : "I build production AI systems such as agent runtimes, document intelligence pipelines, and retrieval infrastructure. Alongside engineering, I conduct research in brain-computer interfaces and quantum machine learning."}
                 </p>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" /> Dhaka, Bangladesh (GMT+6)</span>
@@ -366,8 +367,13 @@ const Home = () => {
               </a>
               .
             </p>
+            {Array.from(new Set(projects.map((p) => p.group ?? ""))).map((group) => (
+            <div key={group || "ungrouped"} className="mb-8 last:mb-0">
+            {group && (
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">{group}</h3>
+            )}
             <div className="divide-y divide-border">
-              {projects.map((project) => (
+              {projects.filter((p) => (p.group ?? "") === group).map((project) => (
                 <div key={project.id} className="flex gap-4 items-start py-4 first:pt-0 last:pb-0">
                   {project.image && (
                     <img
@@ -389,6 +395,20 @@ const Home = () => {
                       </a>
                     ) : (
                       <span className="font-medium text-foreground">{project.title}</span>
+                    )}
+                    {project.link && project.github && (
+                      <>
+                        {" "}(
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary underline underline-offset-2"
+                        >
+                          code
+                        </a>
+                        )
+                      </>
                     )}{" "}
                     {linkify(project.description)}
                     {project.details && <> {linkify(project.details)}</>}
@@ -396,6 +416,8 @@ const Home = () => {
                 </div>
               ))}
             </div>
+            </div>
+            ))}
           </section>
 
           {/* ===== Publications ===== */}
@@ -405,8 +427,8 @@ const Home = () => {
               {research.filter((p) => !p.secondary || showAllPapers).map((paper) => (
                 <div key={paper.id} className="border-l-2 border-border pl-4">
                   <div className="leading-snug">
-                    {paper.link ? (
-                      <a href={paper.link} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:text-primary transition-colors">
+                    {paper.link || paper.links?.[0] ? (
+                      <a href={paper.link ?? paper.links?.[0]?.url} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:text-primary transition-colors">
                         {paper.title}
                       </a>
                     ) : (
